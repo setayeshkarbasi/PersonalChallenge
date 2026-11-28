@@ -1,111 +1,44 @@
-# 🐶 Breed Buddy
+# Breed Buddy: dog-breed matching quiz (SwiftUI)
 
-Breed Buddy is an interactive iOS app designed to help users find their ideal dog breed based on their lifestyle, preferences, and needs. The app combines a user-friendly interface with insightful recommendations to guide users in choosing their perfect canine companion.
+A small iOS app that recommends dog breeds based on a short lifestyle quiz.
+Built as a **personal challenge during the Apple Developer Academy** (December 2024), to practise SwiftUI navigation, state management and data modelling.
 
----
+## What it does
 
-## 🌟 Features
+1. **Home screen:** start the quiz.
+2. **Quiz:** 5 multiple-choice questions about lifestyle, dog experience, training effort, health-risk tolerance and walking style.
+3. **Results:** a list of recommended breeds. Tap a breed for its detail page.
 
-- **Personalized Quiz**: Answer a series of questions about your lifestyle, dog preferences, and environment.
-- **Detailed Breed Information**: Explore detailed descriptions for each recommended breed, including temperament, size, and care requirements.
-- **Dynamic Navigation**: Seamless transitions between pages using SwiftUI.
-- **Modern Design**: Clean and simple UI for an engaging user experience.
+## How it is built
 
----
+| Part | Implementation |
+|---|---|
+| UI | SwiftUI: `NavigationView`, `NavigationLink`, `ScrollView`, `List` |
+| State | `@State` dictionary of selected answers, keyed by question `UUID` |
+| Data model | `DogQuizQuestion` struct + `DogQuizQuestionType` enum; questions held in an `ObservableObject` with `@Published` |
+| Recommendation logic | Rule-based filter in `ResultsView`: answer combinations map to breed lists, with a fallback to all breeds |
 
-## 🚀 Getting Started
+```
+Models/   DogQuizQuestion.swift (quiz data model)
+Views/    ContentView → QuestionnaireView → ResultsView → DogDetailView
+```
 
-Follow these steps to run the project on your local machine:
+## Known limitations (and what I would do next)
 
-### Prerequisites
-- macOS with Xcode installed (version 13.0 or later).
-- Basic knowledge of SwiftUI.
+- **Fragile matching:** the rules compare exact answer text, so small differences (curly vs straight apostrophes, shortened sentences) make most answers fall back to "all breeds". Next step: match on an enum or question ID instead of strings.
+- **Only 3 of 5 answers are used** in the recommendation. Next step: a weighted score per breed across all answers.
+- **5 hard-coded breeds.** Next step: load breed data (size, energy, trainability, health) from a JSON file and rank breeds by score.
+- A duplicate, unused question model (`QuestionData.swift`) is still in the repo.
 
-### Installation
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/yourusername/breed-buddy.git
-   ```
-2. Open the project in Xcode:
-   ```bash
-   cd breed-buddy
-   open BreedBuddy.xcodeproj
-   ```
-3. Build and run the project on the iOS simulator or a physical device.
+## Run it
 
----
+Requirements: macOS with Xcode 16 or later (iOS 18 simulator).
 
-## 🛠️ Technologies Used
-
-- **SwiftUI**: For building the app's user interface.
-- **Combine Framework**: For state management and data binding.
-- **UUID**: For managing unique identifiers for dog data.
-
----
-
-## 📂 Project Structure
-
-- `ContentView.swift`: The main home page of the app.
-- `Dogs.swift`: Data model representing each dog breed with properties like `name`, `description`, and `image`.
-- `DogDetailView.swift`: Displays detailed information about a selected dog breed.
-- `DogViewModel.swift`: Provides the list of dog breeds and their details.
+```bash
+git clone https://github.com/setayeshkarbasi/PersonalChallenge.git
+open "PersonalChallenge/personal challenge.xcodeproj"
+```
+Then press **Run** (⌘R) with an iPhone simulator selected.
 
 ---
-
-## 🐾 How It Works
-
-1. Launch the app to access the home screen.
-2. Tap the **Start Quiz** button to begin.
-3. Navigate through the quiz and get tailored dog breed recommendations.
-4. Explore breed details on the detailed view page.
-
----
-
-## 🎨 Screenshots
-
-> Add screenshots here (e.g., home page, quiz page, breed details).  
-> Example:
-> 
-> ![Home Page](https://via.placeholder.com/400x300)  
-> ![Quiz Page](https://via.placeholder.com/400x300)
-
----
-
-## 🤝 Contribution
-
-Contributions are welcome! If you'd like to improve the app or fix any issues, please:
-1. Fork the repository.
-2. Create a new branch:
-   ```bash
-   git checkout -b feature-name
-   ```
-3. Commit your changes:
-   ```bash
-   git commit -m "Add feature-name"
-   ```
-4. Push to your branch:
-   ```bash
-   git push origin feature-name
-   ```
-5. Create a pull request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-## ✨ Acknowledgments
-
-- Inspired by the joy of matching people with their perfect furry friends.
-- Developed as part of my journey in learning SwiftUI and app development.
-
----
-
-## 📬 Contact
-
-For questions or suggestions, feel free to reach out:
-- **Email**: karbasisetayesh@gmail.com
-- **GitHub**: [@setayeshkarbasi](https://github.com/setayeshkarbasi)
+Setayesh Karbasi · [GitHub](https://github.com/setayeshkarbasi)
